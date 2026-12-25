@@ -1,0 +1,12 @@
+# Secrets : ne jamais les commiter
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Réponses d'API mises en cache
+.cache/

@@ -1,0 +1,5 @@
+# Le service de l'API backend sera ajouté ici avec la tâche T16.
+services:
+  tests:
+    build: .
+    command: pytest
