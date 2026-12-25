@@ -1,0 +1,16 @@
+{
+  "dossier_id": "D001",
+  "modele": "bm25-v0",
+  "sources": [
+    {
+      "rang": 1,
+      "source_id": "W9000000001",
+      "titre": "Estimation de l'état de santé des batteries lithium-ion par apprentissage profond",
+      "annee": 2021,
+      "url": "https://exemple.org/article/1",
+      "score": 0.87,
+      "passages": ["Nous estimons la santé des batteries lithium-ion à partir de courbes de charge"],
+      "raison": "Même verrou : estimation de l'état de santé à partir des courbes de charge"
+    }
+  ]
+}

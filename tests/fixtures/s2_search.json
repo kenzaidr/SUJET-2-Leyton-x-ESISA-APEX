@@ -1,0 +1,31 @@
+{
+  "total": 2, "offset": 0,
+  "data": [
+    {
+      "paperId": "s2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "externalIds": {"DOI": "10.1000/EXEMPLE.2021.001", "CorpusId": 111},
+      "title": "Estimation de l'état de santé des batteries lithium-ion par apprentissage profond",
+      "abstract": "Nous estimons la santé des batteries lithium-ion à partir de courbes de charge, avec un réseau de neurones récurrent.",
+      "authors": [{"authorId": "1", "name": "Auteur Un"}, {"authorId": "2", "name": "Autrice Deux"}],
+      "year": 2021, "venue": "Revue fictive de l'énergie",
+      "publicationTypes": ["JournalArticle"],
+      "url": "https://www.semanticscholar.org/paper/s2aaaaaaaa",
+      "openAccessPdf": {"url": "https://exemple.org/article/1.pdf", "status": "GOLD"},
+      "fieldsOfStudy": ["Engineering", "Computer Science"],
+      "citationCount": 40
+    },
+    {
+      "paperId": "s2bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "externalIds": {"ArXiv": "2103.00002", "CorpusId": 222},
+      "title": "A transformer model for battery capacity fade prediction",
+      "abstract": null,
+      "authors": [{"authorId": "3", "name": "Third Author"}],
+      "year": 2021, "venue": "",
+      "publicationTypes": null,
+      "url": "https://www.semanticscholar.org/paper/s2bbbbbbbb",
+      "openAccessPdf": null,
+      "fieldsOfStudy": null,
+      "citationCount": 3
+    }
+  ]
+}

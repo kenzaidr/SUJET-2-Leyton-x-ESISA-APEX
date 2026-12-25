@@ -1,0 +1,4 @@
+workspace_id,dossier_id,source_id,label,origine_label,split
+cir,D001,W9000000001,1,reference,train
+cir,D001,doi:10.1000/exemple.2022.777,1,reference,train
+cir,D001,arxiv:2104.00003,0,negatif_difficile,train

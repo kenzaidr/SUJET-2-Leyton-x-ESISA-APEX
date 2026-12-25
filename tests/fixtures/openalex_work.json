@@ -1,0 +1,28 @@
+{
+  "id": "https://openalex.org/W9000000001",
+  "doi": "https://doi.org/10.1000/EXEMPLE.2021.001",
+  "title": "Estimation de l'état de santé des batteries lithium-ion par <i>apprentissage</i> profond",
+  "display_name": "Estimation de l'état de santé des batteries lithium-ion par apprentissage profond",
+  "publication_year": 2021,
+  "type": "article",
+  "language": "fr",
+  "primary_location": {
+    "landing_page_url": "https://exemple.org/article/1",
+    "pdf_url": "https://exemple.org/article/1.pdf",
+    "source": {"display_name": "Revue fictive de l'énergie", "type": "journal"}
+  },
+  "open_access": {"is_oa": true, "oa_url": "https://exemple.org/article/1.pdf"},
+  "authorships": [
+    {"author": {"id": "https://openalex.org/A1", "display_name": "Auteur Un"}},
+    {"author": {"id": "https://openalex.org/A2", "display_name": "Autrice Deux"}}
+  ],
+  "abstract_inverted_index": {"Nous": [0], "estimons": [1], "la": [2], "santé": [3], "des": [4], "batteries.": [5]},
+  "referenced_works": ["https://openalex.org/W9000000101", "https://openalex.org/W9000000102"],
+  "topics": [
+    {"id": "https://openalex.org/T10001", "display_name": "Battery health estimation"},
+    {"id": "https://openalex.org/T10002", "display_name": "Deep learning for time series"}
+  ],
+  "primary_topic": {"id": "https://openalex.org/T10001", "display_name": "Battery health estimation"},
+  "cited_by_count": 42,
+  "ids": {"openalex": "https://openalex.org/W9000000001", "doi": "https://doi.org/10.1000/exemple.2021.001", "pmid": "https://pubmed.ncbi.nlm.nih.gov/12345"}
+}

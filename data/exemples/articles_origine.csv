@@ -1,0 +1,4 @@
+workspace_id,dossier_id,article_origine_id,secteur,langue,titre_court
+cir,D001,W9000000999,energie,fr,Exemple fictif : santé des batteries
+cir,D002,W9000000998,sante,en,Exemple fictif : imagerie médicale
+cir,D003,W9000000997,ia,en,Exemple fictif : détection d'anomalies

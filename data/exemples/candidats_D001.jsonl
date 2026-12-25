@@ -1,0 +1,3 @@
+{"workspace_id": "cir", "dossier_id": "D001", "source_id": "W9000000001", "role": "reference", "article_origine_id": "W9000000999"}
+{"workspace_id": "cir", "dossier_id": "D001", "source_id": "doi:10.1000/exemple.2022.777", "role": "reference", "article_origine_id": "W9000000999"}
+{"workspace_id": "cir", "dossier_id": "D001", "source_id": "arxiv:2104.00003", "role": "negatif_difficile", "article_origine_id": "W9000000999"}

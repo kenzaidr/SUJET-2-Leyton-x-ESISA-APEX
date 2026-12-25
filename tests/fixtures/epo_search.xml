@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns="http://www.epo.org/exchange">
+  <ops:biblio-search total-result-count="3">
+    <ops:query syntax="CQL">(ti=battery or ab=battery)</ops:query>
+    <ops:range begin="1" end="3"/>
+    <ops:search-result>
+      <exchange-documents>
+        <exchange-document system="ops.epo.org" family-id="90000001" country="EP" doc-number="9000001" kind="A1">
+          <bibliographic-data>
+            <publication-reference>
+              <document-id document-id-type="docdb"><country>EP</country><doc-number>9000001</doc-number><kind>A1</kind><date>20210519</date></document-id>
+              <document-id document-id-type="epodoc"><doc-number>EP9000001</doc-number><date>20210519</date></document-id>
+            </publication-reference>
+            <application-reference>
+              <document-id document-id-type="docdb"><country>EP</country><doc-number>19000001</doc-number><date>20191101</date></document-id>
+            </application-reference>
+            <parties>
+              <applicants>
+                <applicant sequence="1" data-format="epodoc"><applicant-name><name>SOCIETE FICTIVE [FR]</name></applicant-name></applicant>
+                <applicant sequence="1" data-format="original"><applicant-name><name>Société Fictive</name></applicant-name></applicant>
+              </applicants>
+              <inventors>
+                <inventor sequence="1" data-format="epodoc"><inventor-name><name>UN INVENTEUR [FR]</name></inventor-name></inventor>
+                <inventor sequence="1" data-format="original"><inventor-name><name>INVENTEUR, Un, </name></inventor-name></inventor>
+              </inventors>
+            </parties>
+            <invention-title lang="fr">PROCÉDÉ D'ESTIMATION DE L'ÉTAT D'UNE BATTERIE</invention-title>
+            <invention-title lang="en">METHOD FOR ESTIMATING THE STATE OF A BATTERY</invention-title>
+          </bibliographic-data>
+          <abstract lang="fr"><p>Le procédé estime l'état de la batterie.</p></abstract>
+          <abstract lang="en"><p>The method estimates the battery state.</p></abstract>
+        </exchange-document>
+      </exchange-documents>
+      <exchange-documents>
+        <exchange-document system="ops.epo.org" family-id="90000001" country="US" doc-number="2021900001" kind="A1">
+          <bibliographic-data>
+            <publication-reference>
+              <document-id document-id-type="docdb"><country>US</country><doc-number>2021900001</doc-number><kind>A1</kind><date>20210603</date></document-id>
+            </publication-reference>
+            <invention-title lang="en">Battery state estimation</invention-title>
+          </bibliographic-data>
+        </exchange-document>
+      </exchange-documents>
+      <exchange-documents>
+        <exchange-document system="ops.epo.org" family-id="90000002" country="WO" doc-number="2020900002" kind="A1" status="not found"/>
+      </exchange-documents>
+    </ops:search-result>
+  </ops:biblio-search>
+</ops:world-patent-data>

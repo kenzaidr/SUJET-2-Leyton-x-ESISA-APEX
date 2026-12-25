@@ -1,0 +1,25 @@
+{
+  "response": {
+    "numFound": 2, "start": 0,
+    "docs": [
+      {
+        "docid": 1000001, "halId_s": "hal-09000001",
+        "title_s": ["Diagnostic des batteries de véhicules électriques par spectroscopie d'impédance"],
+        "abstract_s": ["<p>Nous proposons une méthode de diagnostic &amp; de pronostic.</p>"],
+        "authFullName_s": ["Chercheuse Française", "Chercheur Breton"],
+        "producedDateY_i": 2019, "doiId_s": "10.1000/exemple.2019.042",
+        "uri_s": "https://hal.science/hal-09000001", "docType_s": "ART",
+        "journalTitle_s": "Revue fictive d'électrochimie",
+        "language_s": ["fr"], "fileMain_s": "https://hal.science/hal-09000001/document",
+        "keyword_s": ["batterie", "impédance"]
+      },
+      {
+        "docid": 1000002, "halId_s": "tel-09000002",
+        "title_s": ["Modélisation du vieillissement des accumulateurs"],
+        "authFullName_s": ["Doctorante Exemple"],
+        "producedDateY_i": 2020, "uri_s": "https://theses.hal.science/tel-09000002",
+        "docType_s": "THESE", "language_s": ["fr"]
+      }
+    ]
+  }
+}
