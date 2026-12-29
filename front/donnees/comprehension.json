@@ -1,0 +1,73 @@
+{
+  "dossier_id": "D001",
+  "resume": "AquaSense conçoit un capteur acoustique autonome, fixé sur les conduites d'eau potable, qui détecte et localise les fuites dans les réseaux urbains. Le projet 2026 vise à étendre la détection aux conduites en PVC, où le signal s'atténue fortement, et à réduire les fausses alertes causées par le trafic routier et les pompes. Les travaux portent sur la localisation par corrélation entre capteurs voisins, un modèle de classification embarqué à très faible consommation et la synchronisation des horloges sur un réseau radio longue portée.",
+  "resume_statut": "propose",
+  "informations": [
+    "Période : janvier – décembre 2026",
+    "Équipe : 5 ingénieurs, 1 doctorant",
+    "Tiré de 4 documents"
+  ],
+  "mots_cles": [
+    "détection de fuites",
+    "capteur piézoélectrique",
+    "corrélation croisée",
+    "atténuation PVC",
+    "estimation du retard",
+    "TinyML",
+    "classification d'événements sonores",
+    "LoRaWAN",
+    "synchronisation d'horloge"
+  ],
+  "verrous": [
+    {
+      "id": "V1",
+      "titre": "Détection d'une fuite au-delà de 80 m sur conduite PVC, malgré la forte atténuation du signal",
+      "extrait": "Sur les tronçons PVC DN150, le bruit de fuite n'est plus distinguable du bruit de fond au-delà de 80 m, contre 400 m environ sur fonte ductile.",
+      "document": "CDC_AquaSense_capteur_v3.pdf",
+      "emplacement": "p. 14",
+      "confiance": 0.92,
+      "statut": "a_revoir",
+      "motif": null
+    },
+    {
+      "id": "V2",
+      "titre": "Distinguer une fuite des bruits urbains (trafic, pompes, compteurs) sans multiplier les fausses alertes",
+      "extrait": "En zone de trafic dense, le taux de fausses alertes atteint 31 %, ce qui rend le déploiement commercial impossible en l'état.",
+      "document": "CR_COPIL_mars_2026.docx",
+      "emplacement": "§ 3.2",
+      "confiance": 0.88,
+      "statut": "a_revoir",
+      "motif": null
+    },
+    {
+      "id": "V3",
+      "titre": "Faire tourner un classifieur acoustique sur microcontrôleur avec un budget de 2 mJ par inférence",
+      "extrait": "Pour tenir cinq ans sur pile, chaque inférence doit consommer moins de 2 mJ, ce qu'aucun des modèles testés n'atteint à précision égale.",
+      "document": "Note_technique_traitement_signal.pdf",
+      "emplacement": "p. 6",
+      "confiance": 0.81,
+      "statut": "a_revoir",
+      "motif": null
+    },
+    {
+      "id": "V4",
+      "titre": "Synchroniser les horloges des capteurs à mieux que 1 ms pour localiser la fuite au mètre près",
+      "extrait": "La dérive d'horloge entre nœuds introduit une erreur de localisation de plusieurs mètres après quelques heures.",
+      "document": "Rapport_essais_terrain_secteur_Est.pdf",
+      "emplacement": "p. 37",
+      "confiance": 0.64,
+      "statut": "a_revoir",
+      "motif": null
+    },
+    {
+      "id": "V5",
+      "titre": "Choisir un boîtier étanche IP68 adapté aux regards de visite",
+      "extrait": "Le choix du boîtier IP68 reste à faire parmi les trois fournisseurs consultés.",
+      "document": "CR_COPIL_mars_2026.docx",
+      "emplacement": "§ 5.1",
+      "confiance": 0.31,
+      "statut": "a_revoir",
+      "motif": null
+    }
+  ]
+}

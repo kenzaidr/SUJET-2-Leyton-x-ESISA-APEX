@@ -1,0 +1,169 @@
+{
+  "aquasense": {
+    "dossier_id": "D001",
+    "nom_client": "AquaSense",
+    "projet": "Détection de fuites",
+    "dispositif": "CIR",
+    "domaine": "Eau & environnement",
+    "cree_le": "2026-12-02",
+    "date_debut_travaux": "2026-01-05",
+    "consultant": "C. Roche",
+    "fichiers": [
+      {
+        "nom": "CDC_AquaSense_capteur_v3.pdf",
+        "taille": 4404019,
+        "type": "Cahier des charges",
+        "pages": 42,
+        "passages": 286,
+        "statut": "lu",
+        "depose_le": "2026-12-02"
+      },
+      {
+        "nom": "CR_COPIL_mars_2026.docx",
+        "taille": 387973,
+        "type": "Compte-rendu",
+        "pages": 9,
+        "passages": 74,
+        "statut": "lu",
+        "depose_le": "2026-12-02"
+      },
+      {
+        "nom": "Note_technique_traitement_signal.pdf",
+        "taille": 2936012,
+        "type": "Note technique",
+        "pages": 18,
+        "passages": 141,
+        "statut": "lu",
+        "depose_le": "2026-12-02"
+      },
+      {
+        "nom": "Rapport_essais_terrain_secteur_Est.pdf",
+        "taille": 12163481,
+        "type": "Rapport d'essais",
+        "pages": 64,
+        "passages": 412,
+        "statut": "lu",
+        "depose_le": "2026-12-02"
+      },
+      {
+        "nom": "Journal_R&D_2026_classification.docx",
+        "taille": 1153433,
+        "type": "Cahier de laboratoire",
+        "pages": 131,
+        "passages": 929,
+        "statut": "lu",
+        "depose_le": "2026-12-02"
+      },
+      {
+        "nom": "Plan_reseau_scan_2019.pdf",
+        "taille": 24536678,
+        "type": null,
+        "pages": 48,
+        "passages": 0,
+        "statut": "sans_texte",
+        "depose_le": "2026-12-02"
+      }
+    ],
+    "couverture": [
+      {
+        "piece": "Objectifs et contexte du projet",
+        "statut": "present",
+        "detail": null
+      },
+      {
+        "piece": "Difficultés techniques rencontrées",
+        "statut": "present",
+        "detail": null
+      },
+      {
+        "piece": "Résultats d'essais chiffrés",
+        "statut": "present",
+        "detail": null
+      },
+      {
+        "piece": "Chronologie des travaux",
+        "statut": "partiel",
+        "detail": "dates partielles"
+      },
+      {
+        "piece": "Personnel affecté et diplômes",
+        "statut": "absent",
+        "detail": "manquant"
+      }
+    ]
+  },
+  "autres": [
+    {
+      "dossier_id": "D002",
+      "nom_client": "Voltaris Mobility",
+      "projet": "Gestion thermique de packs batteries",
+      "dispositif": "CIR",
+      "domaine": "Énergie",
+      "cree_le": "2026-11-28",
+      "etape": 3,
+      "statut": "sources_a_relire",
+      "consultant": "C. Roche",
+      "citations_a_relire": 0
+    },
+    {
+      "dossier_id": "D003",
+      "nom_client": "Néréide Bio",
+      "projet": "Biocapteurs microbiens pour l'agroalimentaire",
+      "dispositif": "CIR",
+      "domaine": "Biotechnologies",
+      "cree_le": "2026-11-21",
+      "etape": 2,
+      "statut": "verrous_a_valider",
+      "consultant": "T. Benali",
+      "citations_a_relire": 0
+    },
+    {
+      "dossier_id": "D004",
+      "nom_client": "Kaïros Logistique",
+      "projet": "Optimisation de tournées sous incertitude",
+      "dispositif": "CII",
+      "domaine": "Logiciel",
+      "cree_le": "2026-11-07",
+      "etape": 1,
+      "statut": "pieces_manquantes",
+      "consultant": "T. Benali",
+      "citations_a_relire": 0
+    },
+    {
+      "dossier_id": "D005",
+      "nom_client": "Ferrolab Industrie",
+      "projet": "Contrôle non destructif par ultrasons",
+      "dispositif": "CIR",
+      "domaine": "Industrie",
+      "cree_le": "2026-10-14",
+      "etape": 4,
+      "statut": "valide",
+      "consultant": "C. Roche",
+      "citations_a_relire": 0
+    },
+    {
+      "dossier_id": "D006",
+      "nom_client": "Altitude Composites",
+      "projet": "Prototype de pale en composite recyclable",
+      "dispositif": "CII",
+      "domaine": "Matériaux",
+      "cree_le": "2026-09-30",
+      "etape": 4,
+      "statut": "valide",
+      "consultant": "M. Lefort",
+      "citations_a_relire": 0
+    },
+    {
+      "dossier_id": "D007",
+      "nom_client": "Orbe Photonique",
+      "projet": "Lidar compact pour la robotique agricole",
+      "dispositif": "CIR",
+      "domaine": "Optique",
+      "cree_le": "2026-09-16",
+      "etape": 3,
+      "statut": "recherche_en_echec",
+      "consultant": "M. Lefort",
+      "citations_a_relire": 0
+    }
+  ]
+}

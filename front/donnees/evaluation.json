@@ -1,0 +1,107 @@
+{
+  "fictif": true,
+  "jeu_de_test": "38 dossiers annotés",
+  "protocole": "validation croisée par dossier (5 plis)",
+  "executee_le": "2026-12-14",
+  "mesures": [
+    {
+      "nom": "Precision@5",
+      "reclassement": 0.84,
+      "simple": 0.66
+    },
+    {
+      "nom": "Precision@10",
+      "reclassement": 0.78,
+      "simple": 0.61
+    },
+    {
+      "nom": "nDCG@10",
+      "reclassement": 0.82,
+      "simple": 0.68
+    },
+    {
+      "nom": "MRR",
+      "reclassement": 0.88,
+      "simple": 0.72
+    }
+  ],
+  "ecart_type_p10": {
+    "reclassement": 0.04,
+    "simple": 0.05
+  },
+  "annotations": {
+    "paires": 1240,
+    "dossiers": 38,
+    "part_pertinentes": 0.46
+  },
+  "apprentissage": [
+    {
+      "paires": 200,
+      "ndcg": 0.7
+    },
+    {
+      "paires": 400,
+      "ndcg": 0.75
+    },
+    {
+      "paires": 800,
+      "ndcg": 0.8
+    },
+    {
+      "paires": 1240,
+      "ndcg": 0.82
+    }
+  ],
+  "domaines": [
+    {
+      "nom": "Eau & environnement",
+      "dossiers": 6,
+      "paires": 214,
+      "p10_simple": 0.6,
+      "p10": 0.8,
+      "ndcg": 0.84
+    },
+    {
+      "nom": "Énergie",
+      "dossiers": 8,
+      "paires": 262,
+      "p10_simple": 0.63,
+      "p10": 0.79,
+      "ndcg": 0.83
+    },
+    {
+      "nom": "Biotechnologies",
+      "dossiers": 7,
+      "paires": 231,
+      "p10_simple": 0.55,
+      "p10": 0.74,
+      "ndcg": 0.78
+    },
+    {
+      "nom": "Logiciel",
+      "dossiers": 9,
+      "paires": 288,
+      "p10_simple": 0.64,
+      "p10": 0.79,
+      "ndcg": 0.83
+    },
+    {
+      "nom": "Matériaux",
+      "dossiers": 8,
+      "paires": 245,
+      "p10_simple": 0.62,
+      "p10": 0.78,
+      "ndcg": 0.82
+    }
+  ],
+  "verrous": {
+    "phrases": 412,
+    "accord_kappa": 0.74,
+    "bien_detectes": 152,
+    "faux_positifs": 29,
+    "manques": 43,
+    "precision": 0.84,
+    "rappel": 0.78,
+    "f1": 0.81
+  }
+}
