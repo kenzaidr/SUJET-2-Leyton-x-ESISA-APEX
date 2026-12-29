@@ -29,3 +29,7 @@ uv run python front/serveur.py  # puis ouvrir http://localhost:5173
 ```
 
 Première version sur de fausses données, en attendant l'API : voir [front/README.md](front/README.md).
+
+## Reranker (brique ML 1)
+
+Le modèle qui trie les sources, ses résultats et la façon de le ré-entraîner : [docs/reranker.md](docs/reranker.md). Ses bibliothèques ne sont pas installées par défaut : `uv sync --group ml`.

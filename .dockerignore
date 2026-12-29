@@ -6,3 +6,6 @@
 .ruff_cache
 **/__pycache__
 **/*.egg-info
+data/multixscience
+models
+mlflow.db*

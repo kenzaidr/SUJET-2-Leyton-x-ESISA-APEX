@@ -16,6 +16,16 @@ dev = [
     "pytest>=8",
     "ruff>=0.15",
 ]
+# Brique ML 1 (reranker). Pas installé par défaut : uv sync --group ml
+ml = [
+    "bm25s>=0.2",
+    "matplotlib>=3.9",
+    "mlflow>=3",
+    "numpy>=2",
+    "sentencepiece>=0.2",
+    "torch>=2.6",
+    "transformers>=4.50,<6",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
