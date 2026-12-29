@@ -29,3 +29,7 @@ uv run python front/serveur.py  # puis ouvrir http://localhost:5173
 ```
 
 Première version sur de fausses données, en attendant l'API : voir [front/README.md](front/README.md).
+
+## Comparaison avec le rapport manuel
+
+Le [protocole](docs/evaluation/protocole.md) explique comment écrire les 2 rapports de référence, les faire noter à l'aveugle et calculer le temps gagné. Aucune mesure n'existe encore.
