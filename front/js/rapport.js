@@ -3,6 +3,8 @@
 
 const EXPLICATION_MODIFIEE =
   "La phrase a été modifiée depuis le contrôle automatique. Comparez-la au passage de la source.";
+const EXPLICATION_SOURCE =
+  "Vous avez choisi cette source. Vérifiez que son passage soutient bien la phrase.";
 
 // État affiché d'une citation : l'avis du consultant passe avant le contrôle automatique.
 export function etatCitation(citation) {
@@ -129,4 +131,33 @@ export function verifierCitation(rapport, idCitation, verifiee) {
     estValidee(s) && !bilanSection(nouveau, s).validable ? { ...s, statut: "brouillon" } : s,
   );
   return { ...nouveau, sections };
+}
+
+// Le consultant remplace la source d'une citation. Personne n'a encore comparé la phrase à ce
+// nouveau passage : la citation repasse « à vérifier », et sa section en brouillon.
+export function changerSource(rapport, idCitation, source) {
+  const passage = source.passages[0];
+  if (!passage) throw new Error("Cette source n'a pas de passage à citer.");
+  const citations = rapport.citations.map((c) =>
+    c.id === idCitation
+      ? {
+          ...c,
+          source_id: source.source_id,
+          passage,
+          emplacement: null,
+          statut: "a_verifier",
+          explication: EXPLICATION_SOURCE,
+          verifiee_par_consultant: false,
+        }
+      : c,
+  );
+  const sections = rapport.sections.map((s) =>
+    idsCitations(s.paragraphes).includes(idCitation) ? { ...s, statut: "brouillon" } : s,
+  );
+  return { ...rapport, sections, citations: rangerCitations(sections, citations) };
+}
+
+// Valide toutes les sections d'un coup, seulement si aucune n'a de point à traiter.
+export function validerRapport(rapport) {
+  return rapport.sections.reduce((r, s) => changerStatut(r, s.id, "validee"), rapport);
 }

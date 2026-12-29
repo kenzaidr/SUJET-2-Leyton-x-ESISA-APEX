@@ -6,6 +6,8 @@ from pathlib import Path
 DONNEES = Path(__file__).parents[1] / "front" / "donnees"
 SOURCES = json.loads((DONNEES / "sources.json").read_text(encoding="utf-8"))["sources"]
 RAPPORT = json.loads((DONNEES / "rapport.json").read_text(encoding="utf-8"))
+COMPREHENSION = json.loads((DONNEES / "comprehension.json").read_text(encoding="utf-8"))
+EVALUATION = json.loads((DONNEES / "evaluation.json").read_text(encoding="utf-8"))
 CITATIONS = {c["id"]: c for c in RAPPORT["citations"]}
 
 
@@ -52,3 +54,13 @@ def test_chaque_citation_renvoie_a_un_passage_de_sa_source():
 def test_une_source_garde_le_meme_numero():
     paires = {(c["source_id"], c["numero"]) for c in CITATIONS.values()}
     assert len(paires) == len({s for s, _ in paires}) == len({n for _, n in paires})
+
+
+def test_chaque_source_vise_un_verrou_connu():
+    codes = {v["id"] for v in COMPREHENSION["verrous"]}
+    assert all(set(s["verrous"]) <= codes for s in SOURCES)
+
+
+def test_les_chiffres_inventes_sont_signales():
+    # À retirer avec le champ « fictif » quand T32 fournira de vraies mesures
+    assert EVALUATION["fictif"] is True

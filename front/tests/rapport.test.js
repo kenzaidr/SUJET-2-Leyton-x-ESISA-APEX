@@ -4,15 +4,20 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   bilanSection,
+  changerSource,
   changerStatut,
   etatCitation,
   modifierSection,
   phrasesCitees,
   problemeTexte,
+  validerRapport,
   verifierCitation,
 } from "../js/rapport.js";
 
 const RAPPORT = JSON.parse(readFileSync(new URL("../donnees/rapport.json", import.meta.url)));
+const { sources: SOURCES } = JSON.parse(
+  readFileSync(new URL("../donnees/sources.json", import.meta.url)),
+);
 const ETAT = "etat-de-l-art";
 const section = (rapport, id = ETAT) => rapport.sections.find((s) => s.id === id);
 const citation = (rapport, id) => rapport.citations.find((c) => c.id === id);
@@ -92,4 +97,25 @@ test("un texte vide ou un numéro tapé à la main est refusé", () => {
   assert.match(problemeTexte([]), /vide/);
   assert.match(problemeTexte([[{ texte: "Prouvé [7]." }]]), /\[7\]/);
   assert.equal(problemeTexte(section(RAPPORT).paragraphes), null);
+});
+
+test("changer de source remet la citation à vérifier et renumérote", () => {
+  const source = SOURCES.find((s) => !RAPPORT.citations.some((c) => c.source_id === s.source_id));
+  const nouveau = changerSource(RAPPORT, "c6", source);
+  assert.equal(citation(nouveau, "c6").source_id, source.source_id);
+  assert.equal(citation(nouveau, "c6").passage, source.passages[0]);
+  assert.equal(etatCitation(citation(nouveau, "c6")), "a_verifier");
+  assert.deepEqual(nouveau.citations.map((c) => c.numero), [1, 1, 2, 2, 3, 4, 5, 6]);
+  // Reprendre une source déjà citée réutilise son numéro.
+  const premiere = SOURCES.find((s) => s.source_id === citation(RAPPORT, "c1").source_id);
+  assert.equal(citation(changerSource(RAPPORT, "c6", premiere), "c6").numero, 1);
+});
+
+test("on valide le rapport entier seulement si tout est traité", () => {
+  assert.throws(() => validerRapport(RAPPORT));
+  let pret = ["c5", "c6", "c8"].reduce((r, id) => verifierCitation(r, id, true), RAPPORT);
+  for (const { id, paragraphes } of RAPPORT.sections) {
+    pret = modifierSection(pret, id, paragraphes.map((p) => p.filter((f) => !f.a_completer)));
+  }
+  assert.ok(validerRapport(pret).sections.every((s) => s.statut === "validee"));
 });

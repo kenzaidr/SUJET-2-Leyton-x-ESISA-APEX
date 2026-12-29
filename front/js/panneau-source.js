@@ -1,123 +1,134 @@
-// Panneau de droite : la source d'une citation, ou la liste des citations à relire.
-import { dateLisible, el, lienExterne } from "./dom.js";
+// Panneau de droite du rapport : la source d'une citation, et ce que le consultant peut en faire.
+import { bouton, decimal, el, voirOriginal } from "./dom.js";
+import { icone } from "./icones.js";
 import { etatCitation } from "./rapport.js";
+import { alerteDate, etiquetteType, identite, nomBase } from "./source.js";
 
+// signe : ajouté au numéro dans le texte, pour ne pas dépendre de la seule couleur.
 export const VERDICTS = {
-  soutenue: { texte: "La source soutient la phrase", compte: ["soutenue"], signe: "" },
-  verifiee: { texte: "Vérifiée par le consultant", compte: ["vérifiée par le consultant", "vérifiées par le consultant"], signe: "" },
-  a_verifier: { texte: "À vérifier", compte: ["à vérifier", "à vérifier"], signe: "?" },
-  non_soutenue: { texte: "Non soutenue par la source", compte: ["non soutenue"], signe: "!" },
-};
-const TYPES = {
-  article: "Article",
-  preprint: "Prépublication",
-  conference: "Conférence",
-  these: "Thèse",
-  chapitre: "Chapitre",
-  livre: "Livre",
-  brevet: "Brevet",
-};
-const BASES = {
-  openalex: "OpenAlex",
-  semantic_scholar: "Semantic Scholar",
-  arxiv: "arXiv",
-  hal: "HAL",
-  epo: "Office européen des brevets",
-  lens: "Lens",
+  soutenue: { texte: "La source soutient la phrase", compte: ["soutenue"], signe: "", dessin: "coche" },
+  verifiee: {
+    texte: "Acceptée par le consultant",
+    compte: ["acceptée par le consultant", "acceptées par le consultant"],
+    signe: "",
+    dessin: "coche",
+  },
+  a_verifier: { texte: "À vérifier", compte: ["à vérifier", "à vérifier"], signe: "?", dessin: "attention" },
+  non_soutenue: { texte: "Non soutenue par la source", compte: ["non soutenue"], signe: "!", dessin: "croix" },
 };
 
-export function etiquettes(source) {
+function tete(titre, actions) {
+  const fleche = (dessin, texte, action) =>
+    bouton(icone(dessin), action, { class: "btn carre", "aria-label": texte, title: texte });
   return el(
-    "p",
-    { class: "etiquettes" },
-    el("span", {}, TYPES[source.type] ?? "Source"),
-    source.origine ? el("span", {}, BASES[source.origine] ?? source.origine) : null,
-    el("span", {}, `Pertinence ${source.score.toFixed(2).replace(".", ",")}`),
+    "div",
+    { class: "tete-panneau" },
+    el("h2", {}, titre),
+    el(
+      "div",
+      { class: "actions" },
+      actions.precedente ? fleche("gauche", "Citation précédente", actions.precedente) : null,
+      actions.suivante ? fleche("droite", "Citation suivante", actions.suivante) : null,
+      bouton(icone("croix"), actions.fermer, {
+        class: "btn carre fermer",
+        "aria-label": "Fermer",
+        title: "Fermer",
+      }),
+    ),
   );
 }
 
-export function identite(source) {
-  return [source.auteurs?.join(", "), source.annee].filter(Boolean).join(", ");
-}
-
-// Alerte si la source est postérieure à l'année de début des travaux, sinon null.
-export function alerteDate(source, dateDebut) {
-  if (!source.annee || source.annee <= Number(dateDebut.slice(0, 4))) return null;
-  return el(
-    "p",
-    { class: "alerte attention" },
-    `Publiée en ${source.annee}, après le début des travaux (${dateLisible(dateDebut)}) : elle ne décrit pas l'état de l'art de départ.`,
-  );
-}
-
-function bouton(texte, action, principal = false) {
-  const classe = principal ? "bouton principal" : "bouton";
-  return el("button", { class: classe, type: "button", onclick: action }, texte);
-}
-
-// actions : { precedente, suivante, fermer, verifier(oui ou non), ou null si c'est impossible }
+// actions : { precedente, suivante, fermer, accepter(oui ou non), reformuler, changer }
+// Les trois dernières valent null pendant qu'une section est en cours de modification.
 export function detailCitation(citation, source, dateDebut, actions) {
   const etat = etatCitation(citation);
-  const accord = {
-    soutenue: null,
-    verifiee: bouton("Annuler ma vérification", () => actions.verifier(false)),
-    a_verifier: bouton("Marquer comme vérifiée", () => actions.verifier(true), true),
-    non_soutenue: bouton("Marquer comme vérifiée", () => actions.verifier(true)),
-  }[etat];
+  const petit = { class: "btn petit" };
   return [
+    tete(["Source citée ", el("span", { class: "numero" }, `[${citation.numero}]`)], actions),
     el(
       "div",
-      { class: "tete-panneau" },
-      el("h2", {}, `Source [${citation.numero}]`),
-      bouton("Précédente", actions.precedente),
-      bouton("Suivante", actions.suivante),
-      bouton("Fermer", actions.fermer),
-    ),
-    el(
-      "div",
-      { class: `verdict ${etat}` },
-      el("strong", {}, VERDICTS[etat].texte),
-      etat === "verifiee"
-        ? el("p", {}, `Contrôle automatique : ${VERDICTS[citation.statut].texte.toLowerCase()}. ${citation.explication}`)
-        : el("p", {}, citation.explication),
-    ),
-    el("h3", {}, "Phrase du rapport"),
-    el("p", { class: "phrase" }, citation.phrase),
-    el("h3", {}, `Passage de la source, ${citation.emplacement}`),
-    el("blockquote", {}, citation.passage),
-    accord && actions.verifier && el("div", {}, accord),
-    ...(source
-      ? [
-          el("h3", {}, source.titre),
-          el("p", { class: "discret" }, identite(source)),
-          etiquettes(source),
-          alerteDate(source, dateDebut),
-          source.limite ? el("p", {}, el("strong", {}, "Ce qu'elle ne résout pas : "), source.limite) : null,
-          el("p", {}, lienExterne(source.url, "Ouvrir la source originale")),
-        ]
-      : [el("p", { class: "alerte erreur" }, "Cette source ne figure pas dans les sources retenues.")]),
-  ].filter(Boolean);
-}
-
-export function citationsARelire(citations, choisir) {
-  const aTraiter = citations.filter((c) => VERDICTS[etatCitation(c)].signe);
-  const lignes = aTraiter.map((c) =>
-    el(
-      "li",
-      {},
+      { class: "corps-panneau" },
       el(
-        "button",
-        { type: "button", onclick: () => choisir(c.id) },
-        el("span", { class: `verdict-court ${c.statut}` }, `[${c.numero}] ${VERDICTS[c.statut].texte}`),
-        el("span", {}, c.phrase),
+        "div",
+        { class: `verdict ${etat}` },
+        el("span", { class: "pastille" }, icone(VERDICTS[etat].dessin, 13, 3)),
+        el(
+          "div",
+          {},
+          el("strong", {}, VERDICTS[etat].texte),
+          el(
+            "p",
+            {},
+            etat === "verifiee"
+              ? `Contrôle automatique : ${VERDICTS[citation.statut].texte.toLowerCase()}. ${citation.explication}`
+              : citation.explication,
+          ),
+        ),
+      ),
+      source
+        ? el(
+            "div",
+            {},
+            el(
+              "p",
+              { class: "etiquettes" },
+              etiquetteType(source),
+              source.origine ? el("span", {}, nomBase(source)) : null,
+              el("span", { class: "contour" }, `Pertinence ${decimal(source.score)}`),
+            ),
+            el("h3", {}, source.titre),
+            el("p", { class: "discret" }, identite(source)),
+            alerteDate(source, dateDebut),
+          )
+        : el("p", { class: "alerte rouge" }, "Cette source ne figure pas dans les sources retenues."),
+      el("div", {}, el("h4", {}, "Phrase du rapport"), el("p", { class: "phrase" }, citation.phrase)),
+      el(
+        "div",
+        {},
+        el("h4", {}, ["Passage de la source", citation.emplacement].filter(Boolean).join(" · ")),
+        el("blockquote", {}, citation.passage),
+      ),
+      el(
+        "div",
+        { class: "actions" },
+        actions.accepter && etat === "verifiee"
+          ? bouton("Annuler mon accord", () => actions.accepter(false), petit)
+          : null,
+        actions.accepter && VERDICTS[etat].signe
+          ? bouton("Accepter", () => actions.accepter(true), petit)
+          : null,
+        actions.reformuler ? bouton("Reformuler la phrase", actions.reformuler, petit) : null,
+        actions.changer ? bouton("Changer de source", actions.changer, petit) : null,
+        source ? voirOriginal(source.url) : null,
       ),
     ),
-  );
+  ];
+}
+
+// Liste des sources qui peuvent remplacer celle de la citation.
+export function choixSource(citation, sources, choisir, fermer) {
   return [
-    el("h2", {}, "Citations à relire"),
-    lignes.length
-      ? el("ul", { class: "a-relire" }, lignes)
-      : el("p", {}, "Aucune : toutes les citations sont soutenues ou vérifiées."),
-    el("p", { class: "discret" }, "Cliquez sur une citation du rapport pour voir le passage d'origine."),
+    tete(["Remplacer la source ", el("span", { class: "numero" }, `[${citation.numero}]`)], { fermer }),
+    el(
+      "div",
+      { class: "corps-panneau" },
+      el("div", {}, el("h4", {}, "Phrase du rapport"), el("p", { class: "phrase" }, citation.phrase)),
+      el(
+        "ul",
+        { class: "choix-source" },
+        sources.map((s) =>
+          el(
+            "li",
+            {},
+            el("p", { class: "etiquettes" }, etiquetteType(s), el("span", { class: "contour" }, `Pertinence ${decimal(s.score)}`)),
+            el("h3", {}, s.titre),
+            el("p", { class: "discret" }, identite(s)),
+            el("blockquote", {}, s.passages[0]),
+            bouton("Citer cette source", () => choisir(s), { class: "btn petit" }),
+          ),
+        ),
+      ),
+      bouton("Garder la source actuelle", fermer),
+    ),
   ];
 }
