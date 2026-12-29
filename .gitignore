@@ -10,3 +10,10 @@ __pycache__/
 
 # Réponses d'API mises en cache
 .cache/
+
+# Brique ML 1 : données téléchargées, modèles et suivi MLflow (trop lourds)
+/data/multixscience/
+/models/
+/mlruns/
+/mlartifacts/
+mlflow.db*
