@@ -1,0 +1,286 @@
+{
+  "dossier_id": "D001",
+  "titre": "Rapport technique CIR 2026",
+  "genere_le": "2026-12-29",
+  "sections": [
+    {
+      "id": "contexte",
+      "titre": "Contexte et verrou",
+      "paragraphes": [
+        [
+          {
+            "texte": "AquaSense développe un capteur acoustique autonome pour les exploitants de réseaux d'eau potable. Fixé sur la conduite, il enregistre les vibrations produites par une fuite et transmet une alerte par radio longue portée "
+          },
+          {
+            "document": "Cahier des charges, p. 3"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "La première génération fonctionne sur les conduites en fonte, mais pas sur celles en PVC. Au-delà de 80 m sur une conduite PVC, le signal ne se distingue plus du bruit de fond "
+          },
+          {
+            "document": "Cahier des charges, p. 14"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "Verrou principal : on ne sait pas si une fuite peut être détectée au-delà de 80 m sur PVC, en ville, avec un classifieur assez économe pour tenir cinq ans sur pile "
+          },
+          {
+            "document": "Note technique, p. 6"
+          },
+          {
+            "texte": "."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "indicateurs",
+      "titre": "Indicateurs de recherche",
+      "paragraphes": [
+        [
+          {
+            "texte": "Aucune publication, thèse ni brevet n'est mentionné dans les documents du client. "
+          },
+          {
+            "a_completer": "Publications, thèses, brevets ou collaborations liés à l'opération"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "etat-de-l-art",
+      "titre": "État de l'art et problème",
+      "paragraphes": [
+        [
+          {
+            "texte": "La corrélation croisée entre deux capteurs placés de part et d'autre de la fuite est la méthode de référence "
+          },
+          {
+            "citation": "c1"
+          },
+          {
+            "texte": ". Sa portée varie d'un facteur cinq selon le matériau, et le PVC est le cas le plus défavorable "
+          },
+          {
+            "citation": "c2"
+          },
+          {
+            "texte": ". Un pré-filtrage fréquentiel a doublé la distance de détection sur PVC "
+          },
+          {
+            "citation": "c3"
+          },
+          {
+            "texte": ", mais uniquement sur banc d'essai "
+          },
+          {
+            "citation": "c4"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "Pour distinguer une fuite des bruits urbains, des réseaux convolutifs légers ramènent le taux de fausses alertes à 11 % en milieu dense "
+          },
+          {
+            "citation": "c5"
+          },
+          {
+            "texte": ". Des classifieurs acoustiques fonctionnent sous 1 mJ par inférence sans perte de précision "
+          },
+          {
+            "citation": "c6"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "Côté brevets, la localisation par capteurs synchronisés par radio est revendiquée "
+          },
+          {
+            "citation": "c7"
+          },
+          {
+            "texte": ", et un procédé de synchronisation à la milliseconde est décrit "
+          },
+          {
+            "citation": "c8"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "Parmi les sources retenues, aucune ne combine détection sur PVC en réseau réel, classification embarquée et autonomie de plusieurs années. Le problème reste donc ouvert au début des travaux."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "contribution",
+      "titre": "Contribution",
+      "paragraphes": [
+        [
+          {
+            "texte": "L'opération propose un filtrage qui s'adapte à la distance et un classifieur réduit pour le microcontrôleur du capteur. "
+          },
+          {
+            "a_completer": "Nouveauté de la contribution, à formuler par le consultant"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "travaux",
+      "titre": "Démarche et travaux",
+      "paragraphes": [
+        [
+          {
+            "texte": "L'équipe a construit un banc de 120 m de conduite PVC avec des fuites calibrées, puis conçu un filtrage qui suit la bande de fréquences la moins atténuée. Un classifieur a été entraîné sur 4 300 enregistrements de terrain "
+          },
+          {
+            "document": "Journal R&D"
+          },
+          {
+            "texte": "."
+          }
+        ],
+        [
+          {
+            "texte": "En fin d'essais, la portée sur PVC atteint 140 m, contre 80 m au départ, et le taux de fausses alertes est de 9 % sur le secteur Est "
+          },
+          {
+            "document": "Rapport d'essais, p. 41"
+          },
+          {
+            "texte": ". La synchronisation dérive encore de plus de 1 ms après 6 h : ce point n'est pas résolu "
+          },
+          {
+            "document": "Rapport d'essais, p. 44"
+          },
+          {
+            "texte": "."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ressources-humaines",
+      "titre": "Ressources humaines",
+      "paragraphes": [
+        [
+          {
+            "a_completer": "Nom, diplôme, rôle et temps passé de chaque personne"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "partenariats",
+      "titre": "Partenariats et sous-traitance",
+      "paragraphes": [
+        [
+          {
+            "a_completer": "Partenaires et sous-traitants, avec leur contribution et leur agrément"
+          }
+        ]
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "c1",
+      "numero": 1,
+      "source_id": "W9000000106",
+      "phrase": "La corrélation croisée entre deux capteurs placés de part et d'autre de la fuite est la méthode de référence.",
+      "passage": "Cross-correlation between two sensors bracketing the leak remains the industry-standard approach for leak location in pressurised pipes.",
+      "emplacement": "introduction, p. 1",
+      "statut": "soutenue",
+      "explication": "Le passage affirme la même chose."
+    },
+    {
+      "id": "c2",
+      "numero": 1,
+      "source_id": "W9000000106",
+      "phrase": "Sa portée varie d'un facteur cinq selon le matériau, et le PVC est le cas le plus défavorable.",
+      "passage": "Across the 64 published trials, detection range varied by a factor of five depending on pipe material, PVC being consistently the least favourable case.",
+      "emplacement": "section 4, p. 11",
+      "statut": "soutenue",
+      "explication": "Le facteur cinq et le cas du PVC figurent dans le passage."
+    },
+    {
+      "id": "c3",
+      "numero": 2,
+      "source_id": "W9000000101",
+      "phrase": "Un pré-filtrage fréquentiel a doublé la distance de détection sur PVC.",
+      "passage": "With the proposed band-limited prefilter, the maximum detection distance on the PVC test rig increased from 70 m to 148 m. Field validation is left for future work.",
+      "emplacement": "section 5, p. 9",
+      "statut": "soutenue",
+      "explication": "La distance passe de 70 m à 148 m, soit un facteur deux."
+    },
+    {
+      "id": "c4",
+      "numero": 2,
+      "source_id": "W9000000101",
+      "phrase": "Ce gain n'a été obtenu que sur banc d'essai.",
+      "passage": "With the proposed band-limited prefilter, the maximum detection distance on the PVC test rig increased from 70 m to 148 m. Field validation is left for future work.",
+      "emplacement": "section 5, p. 9",
+      "statut": "soutenue",
+      "explication": "Le passage renvoie la validation sur le terrain à de futurs travaux."
+    },
+    {
+      "id": "c5",
+      "numero": 3,
+      "source_id": "W9000000104",
+      "phrase": "Des réseaux convolutifs légers ramènent le taux de fausses alertes à 11 % en milieu dense.",
+      "passage": "False alarm rate dropped from 27% to 11% on the three networks used for training; on the held-out network it reached 22%.",
+      "emplacement": "tableau 4, p. 12",
+      "statut": "a_verifier",
+      "explication": "Le chiffre ne vaut que pour les réseaux vus à l'entraînement. Sur un autre réseau, le taux est de 22 %."
+    },
+    {
+      "id": "c6",
+      "numero": 4,
+      "source_id": "arxiv:0000.00003",
+      "phrase": "Des classifieurs acoustiques fonctionnent sous 1 mJ par inférence sans perte de précision.",
+      "passage": "Below 1.5 mJ per inference, accuracy degrades sharply (−9 points at 0.9 mJ), which remains the main open limitation of this approach.",
+      "emplacement": "section 6, p. 8",
+      "statut": "non_soutenue",
+      "explication": "La source dit l'inverse : la précision perd 9 points à 0,9 mJ."
+    },
+    {
+      "id": "c7",
+      "numero": 5,
+      "source_id": "brevet:FR0000001A1",
+      "phrase": "La localisation par capteurs synchronisés par radio est revendiquée.",
+      "passage": "Système comprenant une pluralité de capteurs vibro-acoustiques synchronisés par liaison radio et une unité de calcul déterminant la position de la fuite à partir des retards mesurés.",
+      "emplacement": "revendication 1",
+      "statut": "soutenue",
+      "explication": "La revendication 1 couvre ce principe."
+    },
+    {
+      "id": "c8",
+      "numero": 6,
+      "source_id": "brevet:EP0000002A1",
+      "phrase": "Un procédé de synchronisation à la milliseconde est décrit.",
+      "passage": "La précision obtenue est de l'ordre de quelques millisecondes dans les conditions d'essai décrites.",
+      "emplacement": "description, § 42",
+      "statut": "a_verifier",
+      "explication": "« Quelques millisecondes » est moins précis que « à la milliseconde »."
+    }
+  ]
+}

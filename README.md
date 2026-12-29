@@ -21,3 +21,11 @@ docker compose run --rm --build tests  # lancer les tests dans Docker
 ```
 
 La CI lance ruff, pytest et la construction de l'image Docker sur chaque pull request.
+
+## Interface
+
+```bash
+uv run python front/serveur.py  # puis ouvrir http://localhost:5173
+```
+
+Première version sur de fausses données, en attendant l'API : voir [front/README.md](front/README.md).
