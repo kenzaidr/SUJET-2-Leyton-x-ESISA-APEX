@@ -36,7 +36,20 @@ const reelle = {
   lireAnalyse: (id) => appeler(chemin(id, "/analyse")),
   lireSources: (id) => appeler(chemin(id, "/sources")),
   lireRapport: (id) => appeler(chemin(id, "/rapport")),
+  enregistrerRapport: (id, rapport) =>
+    appeler(chemin(id, "/rapport"), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(rapport),
+    }),
 };
 
-export const { creerDossier, lireDossier, lancerAnalyse, lireAnalyse, lireSources, lireRapport } =
-  MODE_FACTICE ? factice : reelle;
+export const {
+  creerDossier,
+  lireDossier,
+  lancerAnalyse,
+  lireAnalyse,
+  lireSources,
+  lireRapport,
+  enregistrerRapport,
+} = MODE_FACTICE ? factice : reelle;

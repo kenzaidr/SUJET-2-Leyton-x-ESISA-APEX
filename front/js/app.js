@@ -16,6 +16,7 @@ const ETAPES = [
 ];
 const ECRANS = { suivi: ecranSuivi, rapport: ecranRapport };
 
+let adresse = location.hash; // adresse de l'écran affiché
 let quitter = null; // arrête ce que l'écran précédent faisait encore
 
 function dessinerNavigation(active, id) {
@@ -55,7 +56,19 @@ if (MODE_FACTICE) {
     "Démonstration : l'analyse est simulée et les sources sont inventées. Vos fichiers ne sont ni lus ni envoyés, et le rapport est toujours celui du client fictif AquaSense.";
   bandeau.hidden = false;
 }
+
+// Un écran signale un texte non enregistré avec l'attribut data-modifie.
+const nonEnregistre = () => ecran.querySelector("[data-modifie]") !== null;
+window.addEventListener("beforeunload", (e) => {
+  if (nonEnregistre()) e.preventDefault();
+});
 window.addEventListener("hashchange", () => {
+  if (location.hash === adresse) return;
+  if (nonEnregistre() && !confirm("Quitter sans enregistrer vos modifications ?")) {
+    history.pushState(null, "", adresse || "#/");
+    return;
+  }
+  adresse = location.hash;
   afficher();
   ecran.focus();
 });

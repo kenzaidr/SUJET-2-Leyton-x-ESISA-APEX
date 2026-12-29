@@ -7,7 +7,7 @@ export function el(balise, attributs = {}, ...enfants) {
     if (nom.startsWith("on")) element.addEventListener(nom.slice(2), valeur);
     else element.setAttribute(nom, valeur === true ? "" : valeur);
   }
-  element.append(...enfants.flat().filter((e) => e !== null && e !== undefined));
+  element.append(...enfants.flat(Infinity).filter((e) => e !== null && e !== undefined));
   return element;
 }
 
@@ -24,4 +24,9 @@ export function messageErreur(erreur, ...actions) {
 // "2026-01-05" -> "5 janvier 2026"
 export function dateLisible(iso) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("fr-FR", { dateStyle: "long" });
+}
+
+// accorder(1, "citation") -> "1 citation" ; accorder(2, "citation") -> "2 citations"
+export function accorder(nombre, singulier, pluriel = `${singulier}s`) {
+  return `${nombre} ${nombre > 1 ? pluriel : singulier}`;
 }

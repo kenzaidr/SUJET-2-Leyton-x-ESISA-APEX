@@ -1,6 +1,6 @@
 // T17.2 : suivre les cinq étapes du pipeline, puis ouvrir le rapport.
 import { lancerAnalyse, lireAnalyse, lireDossier } from "./api.js";
-import { el, messageErreur } from "./dom.js";
+import { accorder, el, messageErreur } from "./dom.js";
 
 const INTERVALLE_MS = 1000;
 
@@ -50,7 +50,7 @@ export async function ecranSuivi(conteneur, id, signal) {
     const finies = analyse.etapes.filter((e) => e.statut === "terminee").length;
     const texte = {
       en_attente: "L'analyse n'a pas encore commencé.",
-      en_cours: `${finies} étape(s) sur ${analyse.etapes.length} terminée(s). Vous pouvez laisser cette page ouverte.`,
+      en_cours: `${accorder(finies, "étape terminée", "étapes terminées")} sur ${analyse.etapes.length}. Vous pouvez laisser cette page ouverte.`,
       terminee: "L'analyse est terminée, le brouillon est prêt.",
       erreur: "L'analyse s'est arrêtée avant la fin.",
     }[analyse.statut];

@@ -184,7 +184,7 @@ a.etape:hover { background: var(--fond); }
 @media (prefers-reduced-motion: reduce) { .progression .en_cours .pastille { animation: none; } }
 
 /* Rapport */
-.bilan { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 16px; padding: 10px 16px; font-size: 14px; }
+.bilan { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 8px; padding: 10px 16px; font-size: 14px; }
 .verdict-court { font-weight: 600; }
 .verdict-court.soutenue { color: var(--vert); }
 .verdict-court.a_verifier { color: var(--ambre); }
@@ -289,3 +289,39 @@ summary { cursor: pointer; font-weight: 600; }
   .formulaire, .rapport { padding: 20px 16px; }
   .progression { padding: 4px 14px; }
 }
+
+/* Mode consultant (T31) */
+.bouton:disabled:hover { background: #fff; }
+.bouton.principal:disabled:hover { background: var(--bleu); }
+.annonce { min-height: 1.55em; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--vert); }
+.annonce.echec { color: var(--rouge); }
+.tete-section { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.tete-section h2 { flex: 1 1 auto; }
+.feu { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.feu::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: currentcolor; }
+.feu.vert { color: var(--vert); }
+.feu.orange { color: var(--ambre); }
+.feu.orange::before { background: #e08a00; }
+.feu.rouge { color: var(--rouge); }
+.feu.gris { color: var(--discret); font-weight: 500; }
+.feu.gris::before { background: none; border: 1.5px solid var(--bord-fort); }
+.badge { padding: 1px 9px; border-radius: 4px; background: #f1f3f6; font-size: 13px; font-weight: 600; }
+.badge.validee { background: var(--vert); color: #fff; }
+.actions-section { align-items: center; margin-top: 12px; }
+.actions-section .bouton { padding: 5px 11px; font-size: 13px; }
+.zone-texte {
+  margin: 12px 0 8px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--bleu);
+  border-radius: 6px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.zone-texte .a-completer { cursor: pointer; }
+.zone-texte + .discret { margin: 0 0 8px; }
+.verdict-court.verifiee { color: var(--vert); }
+.citation.verifiee { background: var(--vert-pale); color: var(--vert); border-bottom-style: double; border-bottom-width: 4px; }
+.citation[aria-pressed="true"] { background: var(--bleu); color: #fff; }
+.verdict.verifiee { background: var(--vert-pale); }
+.verdict.verifiee strong { color: var(--vert); }
