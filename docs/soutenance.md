@@ -8,7 +8,7 @@ Le scénario détaillé de la démo est dans la [vision produit](vision-produit.
 
 ## Déroulé
 
-La durée n’est pas encore confirmée par l’encadrant. Tel quel, le déroulé dure environ 20 minutes, dont 7 de démo.
+La durée n’est pas encore confirmée par l’encadrant. Tel quel, le déroulé dure environ 18 minutes, dont 7 de démo.
 
 | Partie | Diapositives | Qui parle | Durée |
 | --- | --- | --- | --- |
