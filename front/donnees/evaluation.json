@@ -1,107 +1,705 @@
 {
-  "fictif": true,
-  "jeu_de_test": "38 dossiers annotés",
-  "protocole": "validation croisée par dossier (5 plis)",
-  "executee_le": "2026-12-14",
-  "mesures": [
-    {
-      "nom": "Precision@5",
-      "reclassement": 0.84,
-      "simple": 0.66
+  "executee_le": "2026-12-29",
+  "resultats": {
+    "en": {
+      "resultats": {
+        "hasard": {
+          "recall@10_plafonne": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0004,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": -0.283,
+            "ic95": [
+              -0.3156,
+              -0.2514
+            ]
+          }
+        },
+        "hasard_candidats": {
+          "recall@10_plafonne": 0.0633,
+          "recall@10": 0.0527,
+          "ndcg@10": 0.0612,
+          "mrr": 0.1657,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": -0.2197,
+            "ic95": [
+              -0.2512,
+              -0.1895
+            ]
+          }
+        },
+        "bm25": {
+          "recall@10_plafonne": 0.2853,
+          "recall@10": 0.2431,
+          "ndcg@10": 0.313,
+          "mrr": 0.582,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.0023,
+            "ic95": [
+              -0.0149,
+              0.0197
+            ]
+          }
+        },
+        "dense": {
+          "recall@10_plafonne": 0.2522,
+          "recall@10": 0.214,
+          "ndcg@10": 0.2889,
+          "mrr": 0.5622,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": -0.0308,
+            "ic95": [
+              -0.0473,
+              -0.0139
+            ]
+          }
+        },
+        "hybride": {
+          "recall@10_plafonne": 0.283,
+          "recall@10": 0.2422,
+          "ndcg@10": 0.309,
+          "mrr": 0.5637,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sans_entrainement": {
+          "recall@10_plafonne": 0.1624,
+          "recall@10": 0.1379,
+          "ndcg@10": 0.1728,
+          "mrr": 0.371,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": -0.1207,
+            "ic95": [
+              -0.1481,
+              -0.0939
+            ]
+          }
+        },
+        "negatifs_hasard": {
+          "recall@10_plafonne": 0.2597,
+          "recall@10": 0.2216,
+          "ndcg@10": 0.2738,
+          "mrr": 0.4958,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": -0.0233,
+            "ic95": [
+              -0.0432,
+              -0.0026
+            ]
+          }
+        },
+        "negatifs_hasard_melange": {
+          "recall@10_plafonne": 0.2921,
+          "recall@10": 0.2517,
+          "ndcg@10": 0.3178,
+          "mrr": 0.5802,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.0091,
+            "ic95": [
+              -0.0044,
+              0.0225
+            ]
+          }
+        },
+        "reranker": {
+          "recall@10_plafonne": 0.2922,
+          "recall@10": 0.2526,
+          "ndcg@10": 0.3135,
+          "mrr": 0.5596,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.0092,
+            "ic95": [
+              -0.0134,
+              0.0322
+            ]
+          }
+        },
+        "reranker_melange": {
+          "recall@10_plafonne": 0.3129,
+          "recall@10": 0.27,
+          "ndcg@10": 0.3424,
+          "mrr": 0.6087,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.0299,
+            "ic95": [
+              0.0122,
+              0.0472
+            ]
+          }
+        },
+        "ideal": {
+          "recall@10_plafonne": 0.6069,
+          "recall@10": 0.5091,
+          "ndcg@10": 0.7018,
+          "mrr": 0.96,
+          "ecart_vs_reference": {
+            "reference": "hybride",
+            "ecart": 0.3238,
+            "ic95": [
+              0.296,
+              0.3521
+            ]
+          }
+        }
+      },
+      "sources_jamais_vues": {
+        "dossiers": 199,
+        "bonnes_sources": 1606,
+        "resultats": {
+          "hasard": {
+            "recall@10_plafonne": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0,
+            "mrr": 0.0007,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.375,
+              "ic95": [
+                -0.413,
+                -0.3366
+              ]
+            }
+          },
+          "hasard_candidats": {
+            "recall@10_plafonne": 0.1257,
+            "recall@10": 0.1146,
+            "ndcg@10": 0.1116,
+            "mrr": 0.2305,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.2494,
+              "ic95": [
+                -0.2874,
+                -0.2118
+              ]
+            }
+          },
+          "bm25": {
+            "recall@10_plafonne": 0.3534,
+            "recall@10": 0.3205,
+            "ndcg@10": 0.3694,
+            "mrr": 0.6131,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.0216,
+              "ic95": [
+                -0.0444,
+                0.0014
+              ]
+            }
+          },
+          "dense": {
+            "recall@10_plafonne": 0.3101,
+            "recall@10": 0.2805,
+            "ndcg@10": 0.3348,
+            "mrr": 0.5777,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.0649,
+              "ic95": [
+                -0.088,
+                -0.0416
+              ]
+            }
+          },
+          "hybride": {
+            "recall@10_plafonne": 0.375,
+            "recall@10": 0.3408,
+            "ndcg@10": 0.3852,
+            "mrr": 0.6039,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": 0.0,
+              "ic95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sans_entrainement": {
+            "recall@10_plafonne": 0.2433,
+            "recall@10": 0.2234,
+            "ndcg@10": 0.2389,
+            "mrr": 0.4415,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.1318,
+              "ic95": [
+                -0.1656,
+                -0.0976
+              ]
+            }
+          },
+          "negatifs_hasard": {
+            "recall@10_plafonne": 0.3445,
+            "recall@10": 0.3109,
+            "ndcg@10": 0.3475,
+            "mrr": 0.548,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.0305,
+              "ic95": [
+                -0.0592,
+                -0.0016
+              ]
+            }
+          },
+          "negatifs_hasard_melange": {
+            "recall@10_plafonne": 0.377,
+            "recall@10": 0.3413,
+            "ndcg@10": 0.3909,
+            "mrr": 0.624,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": 0.0019,
+              "ic95": [
+                -0.0175,
+                0.0223
+              ]
+            }
+          },
+          "reranker": {
+            "recall@10_plafonne": 0.375,
+            "recall@10": 0.3397,
+            "ndcg@10": 0.3878,
+            "mrr": 0.6071,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": -0.0,
+              "ic95": [
+                -0.0289,
+                0.0292
+              ]
+            }
+          },
+          "reranker_melange": {
+            "recall@10_plafonne": 0.3986,
+            "recall@10": 0.3622,
+            "ndcg@10": 0.4162,
+            "mrr": 0.6529,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": 0.0236,
+              "ic95": [
+                0.003,
+                0.0458
+              ]
+            }
+          },
+          "ideal": {
+            "recall@10_plafonne": 0.6021,
+            "recall@10": 0.5435,
+            "ndcg@10": 0.6846,
+            "mrr": 0.9045,
+            "ecart_vs_reference": {
+              "reference": "hybride",
+              "ecart": 0.2271,
+              "ic95": [
+                0.1985,
+                0.2563
+              ]
+            }
+          }
+        }
+      },
+      "recall_par_k": {
+        "k": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          30,
+          50,
+          75,
+          100
+        ],
+        "bm25": [
+          0.465,
+          0.4025,
+          0.35,
+          0.297,
+          0.28530555555555553,
+          0.2918976162726163,
+          0.30933899650830765,
+          0.3529440160233519,
+          0.41240658095738986,
+          0.4619040164233331,
+          0.48941622500428006
+        ],
+        "dense": [
+          0.445,
+          0.3975,
+          0.3466666666666666,
+          0.28900000000000003,
+          0.25217261904761906,
+          0.2677161727161727,
+          0.277407736183665,
+          0.3174485681651993,
+          0.37794610616728747,
+          0.4213347898949848,
+          0.452013668494159
+        ],
+        "hybride": [
+          0.44,
+          0.385,
+          0.3483333333333333,
+          0.30400000000000005,
+          0.2830218253968254,
+          0.3065209928959929,
+          0.33683351566304354,
+          0.38683740678958484,
+          0.44831239566816417,
+          0.49154053584939494,
+          0.5280953458046512
+        ],
+        "reranker_melange": [
+          0.495,
+          0.415,
+          0.395,
+          0.333,
+          0.31289285714285714,
+          0.3426353368853369,
+          0.3658963152001078,
+          0.4151631991300854,
+          0.4732616916354484,
+          0.511837127414854,
+          0.5280953458046512
+        ]
+      }
     },
-    {
-      "nom": "Precision@10",
-      "reclassement": 0.78,
-      "simple": 0.61
+    "fr": {
+      "resultats": {
+        "hasard": {
+          "recall@10_plafonne": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0004,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": -0.1598,
+            "ic95": [
+              -0.1854,
+              -0.1349
+            ]
+          }
+        },
+        "hasard_candidats": {
+          "recall@10_plafonne": 0.0323,
+          "recall@10": 0.0259,
+          "ndcg@10": 0.0322,
+          "mrr": 0.1049,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": -0.1275,
+            "ic95": [
+              -0.1525,
+              -0.1037
+            ]
+          }
+        },
+        "bm25": {
+          "recall@10_plafonne": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0033,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": -0.1598,
+            "ic95": [
+              -0.1854,
+              -0.1349
+            ]
+          }
+        },
+        "dense": {
+          "recall@10_plafonne": 0.1598,
+          "recall@10": 0.1379,
+          "ndcg@10": 0.174,
+          "mrr": 0.3545,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hybride": {
+          "recall@10_plafonne": 0.0769,
+          "recall@10": 0.0648,
+          "ndcg@10": 0.0595,
+          "mrr": 0.1194,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": -0.0829,
+            "ic95": [
+              -0.1031,
+              -0.0636
+            ]
+          }
+        },
+        "reranker": {
+          "recall@10_plafonne": 0.1657,
+          "recall@10": 0.1435,
+          "ndcg@10": 0.1869,
+          "mrr": 0.4066,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": 0.0058,
+            "ic95": [
+              -0.0119,
+              0.0243
+            ]
+          }
+        },
+        "reranker_melange": {
+          "recall@10_plafonne": 0.1876,
+          "recall@10": 0.162,
+          "ndcg@10": 0.1954,
+          "mrr": 0.3907,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": 0.0278,
+            "ic95": [
+              0.0126,
+              0.0433
+            ]
+          }
+        },
+        "ideal": {
+          "recall@10_plafonne": 0.3312,
+          "recall@10": 0.2771,
+          "ndcg@10": 0.4344,
+          "mrr": 0.795,
+          "ecart_vs_reference": {
+            "reference": "dense",
+            "ecart": 0.1714,
+            "ic95": [
+              0.1485,
+              0.1958
+            ]
+          }
+        }
+      },
+      "sources_jamais_vues": {
+        "dossiers": 199,
+        "bonnes_sources": 1606,
+        "resultats": {
+          "hasard": {
+            "recall@10_plafonne": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0,
+            "mrr": 0.0007,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": -0.2031,
+              "ic95": [
+                -0.2352,
+                -0.1719
+              ]
+            }
+          },
+          "hasard_candidats": {
+            "recall@10_plafonne": 0.0581,
+            "recall@10": 0.0516,
+            "ndcg@10": 0.0517,
+            "mrr": 0.1319,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": -0.145,
+              "ic95": [
+                -0.1729,
+                -0.1182
+              ]
+            }
+          },
+          "bm25": {
+            "recall@10_plafonne": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0,
+            "mrr": 0.005,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": -0.2031,
+              "ic95": [
+                -0.2352,
+                -0.1719
+              ]
+            }
+          },
+          "dense": {
+            "recall@10_plafonne": 0.2031,
+            "recall@10": 0.1851,
+            "ndcg@10": 0.2096,
+            "mrr": 0.3816,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": 0.0,
+              "ic95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "hybride": {
+            "recall@10_plafonne": 0.1259,
+            "recall@10": 0.1138,
+            "ndcg@10": 0.0943,
+            "mrr": 0.1462,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": -0.0772,
+              "ic95": [
+                -0.0963,
+                -0.059
+              ]
+            }
+          },
+          "reranker": {
+            "recall@10_plafonne": 0.2106,
+            "recall@10": 0.1928,
+            "ndcg@10": 0.2228,
+            "mrr": 0.4084,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": 0.0075,
+              "ic95": [
+                -0.0131,
+                0.029
+              ]
+            }
+          },
+          "reranker_melange": {
+            "recall@10_plafonne": 0.2201,
+            "recall@10": 0.2009,
+            "ndcg@10": 0.2197,
+            "mrr": 0.3896,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": 0.017,
+              "ic95": [
+                0.0005,
+                0.0352
+              ]
+            }
+          },
+          "ideal": {
+            "recall@10_plafonne": 0.3241,
+            "recall@10": 0.2919,
+            "ndcg@10": 0.4113,
+            "mrr": 0.7035,
+            "ecart_vs_reference": {
+              "reference": "dense",
+              "ecart": 0.121,
+              "ic95": [
+                0.0988,
+                0.1451
+              ]
+            }
+          }
+        }
+      },
+      "recall_par_k": {
+        "k": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          30,
+          50,
+          75,
+          100
+        ],
+        "bm25": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.002702380952380952,
+          0.010507936507936508,
+          0.022315476190476188,
+          0.03586753034547152
+        ],
+        "dense": [
+          0.23,
+          0.2275,
+          0.20166666666666663,
+          0.17400000000000002,
+          0.15982936507936507,
+          0.1761298423798424,
+          0.19374847851666735,
+          0.22765448841279312,
+          0.267823553436779,
+          0.3065770174213135,
+          0.33790759652063085
+        ],
+        "hybride": [
+          0.02,
+          0.0275,
+          0.03666666666666667,
+          0.043,
+          0.07690873015873016,
+          0.12087329337329336,
+          0.13984332261305946,
+          0.1703853787604698,
+          0.22213857661442696,
+          0.25618085266377805,
+          0.2789011147643403
+        ],
+        "reranker_melange": [
+          0.265,
+          0.225,
+          0.20833333333333331,
+          0.187,
+          0.18761507936507937,
+          0.2044951576201576,
+          0.21559812783535695,
+          0.24419624492308512,
+          0.26751632831238753,
+          0.2768118290500546,
+          0.2789011147643403
+        ]
+      }
     },
-    {
-      "nom": "nDCG@10",
-      "reclassement": 0.82,
-      "simple": 0.68
-    },
-    {
-      "nom": "MRR",
-      "reclassement": 0.88,
-      "simple": 0.72
+    "donnees": {
+      "jeu": "multixscience",
+      "sources_dans_le_corpus": 30000,
+      "dossiers": {
+        "train": 1500,
+        "validation": 100,
+        "test": 200
+      },
+      "bonnes_paires": {
+        "train": 16811,
+        "validation": 1125,
+        "test": 2144
+      }
     }
-  ],
-  "ecart_type_p10": {
-    "reclassement": 0.04,
-    "simple": 0.05
-  },
-  "annotations": {
-    "paires": 1240,
-    "dossiers": 38,
-    "part_pertinentes": 0.46
-  },
-  "apprentissage": [
-    {
-      "paires": 200,
-      "ndcg": 0.7
-    },
-    {
-      "paires": 400,
-      "ndcg": 0.75
-    },
-    {
-      "paires": 800,
-      "ndcg": 0.8
-    },
-    {
-      "paires": 1240,
-      "ndcg": 0.82
-    }
-  ],
-  "domaines": [
-    {
-      "nom": "Eau & environnement",
-      "dossiers": 6,
-      "paires": 214,
-      "p10_simple": 0.6,
-      "p10": 0.8,
-      "ndcg": 0.84
-    },
-    {
-      "nom": "Énergie",
-      "dossiers": 8,
-      "paires": 262,
-      "p10_simple": 0.63,
-      "p10": 0.79,
-      "ndcg": 0.83
-    },
-    {
-      "nom": "Biotechnologies",
-      "dossiers": 7,
-      "paires": 231,
-      "p10_simple": 0.55,
-      "p10": 0.74,
-      "ndcg": 0.78
-    },
-    {
-      "nom": "Logiciel",
-      "dossiers": 9,
-      "paires": 288,
-      "p10_simple": 0.64,
-      "p10": 0.79,
-      "ndcg": 0.83
-    },
-    {
-      "nom": "Matériaux",
-      "dossiers": 8,
-      "paires": 245,
-      "p10_simple": 0.62,
-      "p10": 0.78,
-      "ndcg": 0.82
-    }
-  ],
-  "verrous": {
-    "phrases": 412,
-    "accord_kappa": 0.74,
-    "bien_detectes": 152,
-    "faux_positifs": 29,
-    "manques": 43,
-    "precision": 0.84,
-    "rappel": 0.78,
-    "f1": 0.81
   }
 }

@@ -78,7 +78,7 @@ async function afficher() {
 if (MODE_FACTICE) {
   const bandeau = document.getElementById("bandeau");
   bandeau.textContent =
-    "Démonstration : analyse simulée, sources et chiffres inventés. Vos fichiers ne sont ni lus ni envoyés, et le contenu est toujours celui du client fictif AquaSense.";
+    "Démonstration : analyse simulée, dossiers et sources inventés. Vos fichiers ne sont ni lus ni envoyés, et le contenu est toujours celui du client fictif AquaSense.";
   bandeau.hidden = false;
 }
 

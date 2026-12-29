@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 DONNEES = Path(__file__).parents[1] / "front" / "donnees"
+BENCHMARK = Path(__file__).parents[1] / "reports" / "reranker" / "resultats.json"
 SOURCES = json.loads((DONNEES / "sources.json").read_text(encoding="utf-8"))["sources"]
 RAPPORT = json.loads((DONNEES / "rapport.json").read_text(encoding="utf-8"))
 COMPREHENSION = json.loads((DONNEES / "comprehension.json").read_text(encoding="utf-8"))
@@ -61,6 +62,6 @@ def test_chaque_source_vise_un_verrou_connu():
     assert all(set(s["verrous"]) <= codes for s in SOURCES)
 
 
-def test_les_chiffres_inventes_sont_signales():
-    # À retirer avec le champ « fictif » quand T32 fournira de vraies mesures
-    assert EVALUATION["fictif"] is True
+def test_la_page_evaluation_montre_les_vrais_resultats():
+    # Après un nouveau benchmark, recopier son résultat dans front/donnees/evaluation.json
+    assert EVALUATION["resultats"] == json.loads(BENCHMARK.read_text(encoding="utf-8"))

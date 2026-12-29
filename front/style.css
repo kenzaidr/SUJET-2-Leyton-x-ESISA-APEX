@@ -1677,7 +1677,7 @@ summary {
 }
 .comparaison > div {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
 }
@@ -1689,7 +1689,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-right: 36px;
+  padding-right: 48px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -1702,7 +1702,7 @@ summary {
   background: var(--bleu);
 }
 .barre-score span {
-  margin-right: -36px;
+  margin-right: -48px;
 }
 .barre-score.reclassement span {
   font-weight: 600;
@@ -1722,6 +1722,12 @@ summary {
   height: 200px;
   border-bottom: 1px solid var(--bord-fort);
   font-weight: 600;
+}
+.courbe span {
+  position: relative; /* passe devant la ligne pointillée */
+  z-index: 1;
+  padding: 0 3px;
+  background: #fff;
 }
 .courbe div i {
   display: block;
@@ -1748,10 +1754,13 @@ summary {
   margin-top: -8px;
   color: var(--discret);
 }
-table.domaines {
-  min-width: 600px;
+table.methodes {
+  min-width: 640px;
 }
-.gras {
+.methodes td {
+  white-space: nowrap;
+}
+tr.gras > * {
   font-weight: 600;
 }
 tfoot td {
@@ -1759,36 +1768,10 @@ tfoot td {
   background: var(--citation);
   font-weight: 600;
 }
-.tuiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.tuiles div {
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 12px;
-}
-.tuiles strong {
-  display: block;
-  margin-top: 4px;
-  font-size: 20px;
-}
-.tuiles .vert {
-  background: var(--vert-pale);
-  color: var(--vert);
-}
-.tuiles .ambre {
-  background: var(--ambre-pale);
-  color: #9a5b00;
-}
-.tuiles .rouge {
-  background: var(--rouge-pale);
-  color: var(--rouge);
-}
 .lignes p {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 8px 0;
   font-size: 13px;
 }
