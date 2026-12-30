@@ -17,3 +17,10 @@ __pycache__/
 /mlruns/
 /mlartifacts/
 mlflow.db*
+
+# Comparaison à l'aveugle (T34) : publier la clé révélerait qui a écrit chaque rapport.
+# À retirer une fois toutes les fiches rendues.
+reports/comparaison/cle.csv
+reports/comparaison/ordre.csv
+reports/comparaison/notes.csv
+reports/comparaison/avis.csv
