@@ -11,7 +11,7 @@ Tâches T17 et T31, responsable : Ismail. L'interface reprend la maquette « Rap
 | Rapport | `.../rapport` | Lire, corriger et valider le rapport (T17.3 et T31) |
 | Évaluation du modèle | `#/evaluation` | Résultats de la brique ML |
 
-L'interface tourne pour l'instant sur de fausses données : l'analyse est simulée, les sources sont inventées, et le contenu est toujours celui du client fictif AquaSense. **Les chiffres de la page Évaluation sont inventés eux aussi**, aucune mesure n'a encore été faite.
+L'interface tourne pour l'instant sur de fausses données : l'analyse est simulée, les sources sont inventées, et le contenu est toujours celui du client fictif AquaSense. Seule exception : la page Évaluation montre les vrais résultats du [benchmark du reranker](../docs/reranker.md), mesurés sur un jeu public d'articles et non sur des dossiers CIR. Après un nouveau benchmark, recopier `reports/reranker/resultats.json` dans le champ `resultats` de `donnees/evaluation.json` et changer la date ; un test vérifie que les deux sont identiques.
 
 L'analyse avance en trois parties, pour que le consultant garde la main : compréhension, puis sources une fois les verrous validés, puis rapport. Relancer une partie efface les résultats des suivantes.
 
@@ -76,7 +76,7 @@ Les adresses et les formats ci-dessous sont une **proposition**, à valider avec
 | `PUT /dossiers/{id}/avis` (JSON : `source_id`, `avis`) | un JSON quelconque |
 | `GET /dossiers/{id}/rapport` | voir `donnees/rapport.json` |
 | `PUT /dossiers/{id}/rapport` (JSON : le rapport complet corrigé) | le rapport enregistré, avec des citations recontrôlées si T23 est branchée |
-| `GET /evaluation` | voir `donnees/evaluation.json` ; retirer `fictif` quand les mesures sont réelles |
+| `GET /evaluation` | `executee_le` et `resultats`, le contenu de `reports/reranker/resultats.json` |
 
 **Dossiers.** `statut` vaut `pieces_manquantes`, `analyse_en_cours`, `verrous_a_valider`, `sources_a_relire`, `recherche_en_echec`, `brouillon_a_relire` ou `valide`. Le `statut` d'un fichier vaut `a_lire`, `lu` ou `sans_texte`.
 
