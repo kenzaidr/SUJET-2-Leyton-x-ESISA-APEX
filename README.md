@@ -33,3 +33,7 @@ Première version sur de fausses données, en attendant l'API : voir [front/READ
 ## Reranker (brique ML 1)
 
 Le modèle qui trie les sources, ses résultats et la façon de le ré-entraîner : [docs/reranker.md](docs/reranker.md). Ses bibliothèques ne sont pas installées par défaut : `uv sync --group ml`.
+
+## Comparaison avec le rapport manuel
+
+Le [protocole](docs/evaluation/protocole.md) explique comment écrire les 2 rapports de référence, les faire noter à l'aveugle et calculer le temps gagné. Aucune mesure n'existe encore.
